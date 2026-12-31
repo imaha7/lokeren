@@ -1,0 +1,12 @@
+const fs = require("fs");
+const path = require("path");
+
+const root = path.resolve(__dirname, "..");
+const required = ["index.html", "admin.html", "app.js", "styles.css", "jobs.json"];
+const missing = required.filter(file => !fs.existsSync(path.join(root, file)));
+
+if (missing.length) {
+  throw new Error(`File deployment yang diperlukan tidak ditemukan: ${missing.join(", ")}`);
+}
+
+console.log("Build Vercel siap: aset statis dan API tersedia.");

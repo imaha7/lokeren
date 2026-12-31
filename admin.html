@@ -58,7 +58,6 @@
     const syncButton = document.querySelector("#sync-button");
     const toast = document.querySelector("#toast");
     let toastTimer;
-    let pollTimer;
 
     function showToast(message, type = "") {
       clearTimeout(toastTimer);
@@ -111,28 +110,11 @@
         syncButton.disabled = false;
         return;
       }
-      showToast("Sinkronisasi dimulai.", "");
-      pollSyncResult();
+      showToast("Permintaan sinkronisasi berhasil dikirim.", "success");
+      syncStatus.textContent = "Permintaan sinkronisasi berhasil dikirim ke worker.";
+      syncButton.disabled = false;
+      return;
     });
-
-    async function pollSyncResult() {
-      clearInterval(pollTimer);
-      let attempts = 0;
-      pollTimer = setInterval(async () => {
-        attempts++;
-        const response = await fetch("/api/admin/status");
-        const data = await response.json();
-        if (data.sync?.running) {
-          syncStatus.textContent = data.sync.lastMessage || "Sinkronisasi sedang berjalan...";
-          return;
-        }
-        clearInterval(pollTimer);
-        syncButton.disabled = false;
-        syncStatus.textContent = data.sync?.lastMessage || "";
-        showToast(data.sync?.lastMessage || "Sinkronisasi selesai.", data.sync?.lastStatus === "success" ? "success" : "failed");
-        if (attempts >= 120) clearInterval(pollTimer);
-      }, 1000);
-    }
 
     document.querySelector("#logout-button").addEventListener("click", async () => {
       await fetch("/api/admin/logout", { method: "POST" });

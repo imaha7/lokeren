@@ -1,3 +1,4 @@
 staffinc-auth.json
 node_modules/
 .env
+vercel/
