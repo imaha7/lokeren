@@ -2,7 +2,6 @@
   "name": "lokeren",
   "version": "1.0.0",
   "private": true,
-  "main": "local-server.js",
   "engines": {
     "node": "22.x"
   },
@@ -16,6 +15,6 @@
     "build": "node scripts/build-vercel.js"
   },
   "dependencies": {
-    "playwright": "^1.57.0"
+    "playwright": "^1.66.1"
   }
 }
