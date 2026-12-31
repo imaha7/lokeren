@@ -1,0 +1,15 @@
+{
+  "name": "lokeren",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "sync:login": "node sync.js --login",
+    "sync": "node sync.js",
+    "sync:watch": "node sync.js --watch"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}

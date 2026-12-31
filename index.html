@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efff">
+  <title>Lokeren - Temukan Lowongan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Lokeren">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 24V8h7c7 0 11 3 11 8s-4 8-11 8H7Z"/><path d="M14 12v8m-3-4h6"/></svg>
+        </span>
+        <span>Loker<span>en</span></span>
+      </a>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">LOWONGAN TERBARU UNTUKMU</span>
+          <h1>Temukan peluang,<br><span>mulai langkahmu.</span></h1>
+          <p>Jelajahi lowongan pilihan dan temukan pekerjaan yang paling sesuai dengan potensimu.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="bubble bubble-one"></span>
+          <span class="bubble bubble-two"></span>
+          <div class="art-card">
+            <span class="mini-label">PELUANG BARU</span>
+            <strong id="job-count-main">136</strong>
+            <small>Lowongan tersedia</small>
+            <span class="art-arrow">↗</span>
+          </div>
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Cari lowongan">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Cari posisi atau perusahaan" autocomplete="off">
+        </label>
+        <label class="select-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5 7-12a7 7 0 1 0-14 0c0 7 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg>
+          <select id="location-filter" aria-label="Filter lokasi">
+            <option value="">Semua lokasi</option>
+          </select>
+        </label>
+        <button id="search-button" type="button">Cari Lowongan</button>
+      </section>
+
+      <section id="jobs" class="jobs-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">JELAJAHI PELUANG</span>
+            <h2>Lowongan untukmu</h2>
+          </div>
+          <div class="result-count"><strong id="job-count">136</strong> lowongan tersedia</div>
+        </div>
+
+        <div id="job-list" class="job-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span>⌕</span>
+          <h3>Lowongan tidak ditemukan</h3>
+          <p>Coba ubah kata kunci atau lokasi pencarianmu.</p>
+          <button id="reset-filter" type="button">Reset filter</button>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="how-section">
+        <div>
+          <span class="section-kicker">MUDAH & CEPAT</span>
+          <h2>Satu langkah lebih dekat<br>dengan karier impian.</h2>
+        </div>
+        <div class="how-steps">
+          <article><span>01</span><h3>Cari</h3><p>Temukan lowongan yang sesuai minatmu.</p></article>
+          <article><span>02</span><h3>Pilih</h3><p>Baca detail dan bandingkan peluangnya.</p></article>
+          <article><span>03</span><h3>Mulai</h3><p>Hubungi perusahaan dan ambil langkah berikutnya.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="/"><span>Loker<span>en</span></span></a>
+      <p>Temukan kesempatan berikutnya, mulai hari ini.</p>
+      <small>© 2026 Lokeren</small>
+    </footer>
+  </div>
+
+  <dialog id="job-dialog">
+    <button class="dialog-close" type="button" aria-label="Tutup">×</button>
+    <span class="dialog-kicker">DETAIL LOWONGAN</span>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-company" class="dialog-company"></p>
+    <p id="dialog-location" class="dialog-location"></p>
+    <div class="dialog-stats" id="dialog-stats"></div>
+    <div class="dialog-description">
+      <h3>Tentang posisi</h3>
+      <p>Posisi ini ditawarkan melalui portal partner Staffinc. Hubungi tim rekrutmen untuk mendapatkan informasi lengkap dan proses pendaftaran.</p>
+    </div>
+    <a id="apply-link" class="apply-button" href="https://affiliate.staffinc.co/partners/dashboard" target="_blank" rel="noopener">Lihat di portal partner ↗</a>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

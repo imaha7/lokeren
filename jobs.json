@@ -1,0 +1,116 @@
+{
+  "source": "staffinc-authenticated-sync",
+  "capturedAt": "2026-12-31T08:36:59.403Z",
+  "jobs": [
+    {
+      "id": 12030,
+      "title": "Operator Produksi",
+      "company": "Staffinc Group",
+      "location": "Kab. Boyolali, Jawa Tengah",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": false,
+      "url": "https://loker.staffinc.co/UPAPC"
+    },
+    {
+      "id": 8604,
+      "title": "Sales Executive",
+      "company": "GoTo Financial",
+      "location": "Kab. Karawang, Jawa Barat",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/DCK8F"
+    },
+    {
+      "id": 12211,
+      "title": "Product Consultant",
+      "company": "Modena",
+      "location": "Kab. Kudus, Jawa Tengah",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": false,
+      "url": "https://loker.staffinc.co/HMXQY"
+    },
+    {
+      "id": 9239,
+      "title": "Distributor Sales Executive (DSE)",
+      "company": "Indosat Ooredoo Hutchison",
+      "location": "Kab. Tegal, Jawa Tengah",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/MENAP"
+    },
+    {
+      "id": 11318,
+      "title": "Sales Relationship Officer",
+      "company": "CT Corp",
+      "location": "Kab. Indragiri Hulu, Riau",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/CMZ6M"
+    },
+    {
+      "id": 11254,
+      "title": "ZYN Connector",
+      "company": "Staffinc Group",
+      "location": "Kota Denpasar, Bali",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/GARMW"
+    },
+    {
+      "id": 10656,
+      "title": "Direct Sales Force (DSF) JAVA",
+      "company": "Indosat Ooredoo Hutchison",
+      "location": "Kab. Jembrana, Bali",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/AAFD9"
+    },
+    {
+      "id": 10103,
+      "title": "Field Sales - WiFi Portable",
+      "company": "Indosat Ooredoo Hutchison",
+      "location": "Kab. Badung, Bali",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/SI6B1"
+    },
+    {
+      "id": 11036,
+      "title": "Promotor Modern Channel",
+      "company": "Indosat Ooredoo Hutchison",
+      "location": "Kota Semarang, Jawa Tengah",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/2PBJ3"
+    },
+    {
+      "id": 9725,
+      "title": "Sales Executive",
+      "company": "GoTo Financial",
+      "location": "Kota Denpasar, Bali",
+      "salary": "0",
+      "quota": "0",
+      "reward": "0",
+      "priority": true,
+      "url": "https://loker.staffinc.co/GYBNV"
+    }
+  ]
+}

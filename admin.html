@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Lokeren</title>
+  <style>
+    :root { font-family: Inter, system-ui, sans-serif; color: #241a33; background: #f5f1fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .card { width: min(420px, 100%); padding: 34px; background: white; border: 1px solid #e5dcf0; border-radius: 22px; box-shadow: 0 22px 60px #37204d14; }
+    .brand { color: #7c3ff2; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; }
+    h1 { margin: 9px 0 7px; font-size: 28px; }
+    p { color: #766d80; line-height: 1.5; }
+    label { display: block; margin-top: 16px; color: #554d60; font-size: 13px; font-weight: 700; }
+    input { width: 100%; height: 48px; margin-top: 7px; padding: 0 13px; border: 1px solid #ddd4e7; border-radius: 11px; outline: none; }
+    input:focus { border-color: #7c3ff2; box-shadow: 0 0 0 3px #7c3ff222; }
+    button { width: 100%; min-height: 46px; margin-top: 19px; border: 0; border-radius: 11px; color: white; background: #7c3ff2; font-weight: 800; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .secondary { color: #695c78; background: #efe9f7; }
+    .hidden { display: none; }
+    .status { margin: 18px 0; padding: 13px; background: #f7f3fc; border-radius: 11px; font-size: 13px; }
+    .error { color: #ad2942; }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 10; width: min(420px, calc(100% - 32px)); transform: translate(-50%, 130px); padding: 14px 18px; color: white; background: #2d2438; border-radius: 12px; box-shadow: 0 14px 35px #241a3340; opacity: 0; visibility: hidden; transition: .25s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+    .toast.success { background: #18794e; }
+    .toast.failed { background: #b42318; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="brand">LOKEREN ADMIN</span>
+    <section id="login-view">
+      <h1>Masuk superadmin</h1>
+      <p>Halaman ini khusus untuk mengelola sinkronisasi data lowongan.</p>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Masuk</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+    <section id="dashboard-view" class="hidden">
+      <h1>Sinkronisasi data</h1>
+      <p>Ambil data terbaru dari halaman Staffinc yang sudah terauthentikasi.</p>
+      <div class="status" id="sync-status">Memeriksa status...</div>
+      <button id="sync-button" type="button">Sinkronkan sekarang</button>
+      <button id="logout-button" class="secondary" type="button">Keluar</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const loginView = document.querySelector("#login-view");
+    const dashboardView = document.querySelector("#dashboard-view");
+    const loginError = document.querySelector("#login-error");
+    const syncStatus = document.querySelector("#sync-status");
+    const syncButton = document.querySelector("#sync-button");
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    let pollTimer;
+
+    function showToast(message, type = "") {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.className = `toast show ${type}`;
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
+    }
+
+    async function status() {
+      const response = await fetch("/api/admin/status");
+      const data = await response.json();
+      loginView.classList.toggle("hidden", data.authenticated);
+      dashboardView.classList.toggle("hidden", !data.authenticated);
+      syncStatus.textContent = data.syncConfigured
+        ? "Sesi Staffinc tersedia. Sinkronisasi siap dijalankan."
+        : "Sesi Staffinc belum tersedia. Jalankan login sinkronisasi terlebih dahulu.";
+      if (data.sync?.running) {
+        syncButton.disabled = true;
+        syncStatus.textContent = data.sync.lastMessage || "Sinkronisasi sedang berjalan...";
+      } else {
+        syncButton.disabled = false;
+      }
+    }
+
+    document.querySelector("#login-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      loginError.textContent = "";
+      const form = new FormData(event.currentTarget);
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: form.get("username"), password: form.get("password") })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        loginError.textContent = data.error || "Login gagal.";
+        return;
+      }
+      await status();
+    });
+
+    syncButton.addEventListener("click", async () => {
+      syncButton.disabled = true;
+      syncStatus.textContent = "Sinkronisasi sedang berjalan...";
+      const response = await fetch("/api/admin/sync", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) {
+        showToast(data.error || "Sinkronisasi gagal.", "failed");
+        syncStatus.textContent = data.error || "Sinkronisasi gagal.";
+        syncButton.disabled = false;
+        return;
+      }
+      showToast("Sinkronisasi dimulai.", "");
+      pollSyncResult();
+    });
+
+    async function pollSyncResult() {
+      clearInterval(pollTimer);
+      let attempts = 0;
+      pollTimer = setInterval(async () => {
+        attempts++;
+        const response = await fetch("/api/admin/status");
+        const data = await response.json();
+        if (data.sync?.running) {
+          syncStatus.textContent = data.sync.lastMessage || "Sinkronisasi sedang berjalan...";
+          return;
+        }
+        clearInterval(pollTimer);
+        syncButton.disabled = false;
+        syncStatus.textContent = data.sync?.lastMessage || "";
+        showToast(data.sync?.lastMessage || "Sinkronisasi selesai.", data.sync?.lastStatus === "success" ? "success" : "failed");
+        if (attempts >= 120) clearInterval(pollTimer);
+      }, 1000);
+    }
+
+    document.querySelector("#logout-button").addEventListener("click", async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      await status();
+    });
+
+    status();
+  </script>
+</body>
+</html>
