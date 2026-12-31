@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const required = ["index.html", "admin.html", "app.js", "styles.css", "jobs.json"];
+const required = ["index.html", "admin.html", "browser.js", "styles.css", "jobs.json"];
 const missing = required.filter(file => !fs.existsSync(path.join(root, file)));
 
 if (missing.length) {
