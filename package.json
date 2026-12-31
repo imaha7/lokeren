@@ -2,6 +2,7 @@
   "name": "lokeren",
   "version": "1.0.0",
   "private": true,
+  "main": "local-server.js",
   "engines": {
     "node": "22.x"
   },

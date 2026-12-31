@@ -2,3 +2,4 @@ staffinc-auth.json
 node_modules/
 .env
 vercel/
+.vercel-output/

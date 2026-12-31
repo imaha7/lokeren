@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "buildCommand": "npm run build",
+  "outputDirectory": ".vercel-output",
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" }
   ],
